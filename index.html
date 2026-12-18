@@ -275,10 +275,10 @@ async function renderVideo(){
    try{
     if(recorded.type.includes('mp4'))renderBlob=recorded;
     else{$("#status").textContent='ভিডিও রেন্ডার হয়েছে · ফোনে MP4 encode হচ্ছে…';const response=await fetch('/convert',{method:'POST',headers:{'Content-Type':recorded.type||'video/webm'},body:recorded});if(!response.ok)throw new Error((await response.text()).slice(0,240));renderBlob=await response.blob()}
-   }catch(err){renderBlob=recorded;conversionError=err.message||'MP4 encode করা যায়নি'}
+   }catch(err){renderBlob=recorded;conversionError='MP4 conversion unavailable here; using browser WebM download'}
    rendering=false;playing=true;$("#render").disabled=false;$("#stop").disabled=true;$("#progress").style.display='none';
    const ext=renderBlob.type.includes('mp4')?'mp4':'webm',url=URL.createObjectURL(renderBlob);$("#outVideo").src=url;$("#downloadVideo").href=url;$("#downloadVideo").download='apurbo-animation.'+ext;$("#savedDownload").hidden=true;$("#savedDownload").style.display="none";$("#result").style.display='block';
-   $("#status").textContent=conversionError?`MP4 conversion failed · WebM backup ready · ${conversionError}`:`রেন্ডার শেষ · MP4 · ${Math.round(renderBlob.size/1024/1024*10)/10} MB · “ফোনে ভিডিও ডাউনলোড” চাপুন`;
+   $("#status").textContent=conversionError?`রেন্ডার শেষ · browser WebM · ${Math.round(renderBlob.size/1024/1024*10)/10} MB · ডাউনলোড চাপুন`:`রেন্ডার শেষ · MP4 · ${Math.round(renderBlob.size/1024/1024*10)/10} MB · “ফোনে ভিডিও ডাউনলোড” চাপুন`;
    audioEls.forEach(a=>a.pause());ac?.close();stream.getTracks().forEach(t=>t.stop());drawFrame(performance.now())
   };
   audioEls.forEach(a=>{a.currentTime=0;a.playbackRate=1});const playback=audioEls.map(a=>a.play());recorder.start(250);await Promise.all(playback);
