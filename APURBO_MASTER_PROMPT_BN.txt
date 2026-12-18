@@ -1,0 +1,53 @@
+তুমি একজন অভিজ্ঞ Android ও web-app developer। আমার “অপূর্ব (Apurbo) — Local Animation Studio” project-টি নিচের স্পেসিফিকেশন অনুযায়ী তৈরি বা পুনর্গঠন করো। আমার লক্ষ্য হলো নিজের Android ফোনে, API/provider ছাড়া, ইন্টারনেট ছাড়াও ব্যবহার করা যায় এমন একটি lightweight script-to-animation editor চালানো। আমি শুধু prompt/script, voice/audio এবং প্রয়োজন হলে image file দেব; app scene সাজিয়ে preview ও video export করবে।
+
+গুরুত্বপূর্ণ কাজের নিয়ম
+- যদি project folder/source code দেওয়া থাকে, আগে সব file পড়ে বর্তমান implementation বুঝবে। কাজ করা feature মুছে ফেলে নতুন demo বানাবে না; বিদ্যমান app-এর ওপর ছোট ও নিরাপদ পরিবর্তন করবে।
+- source code না থাকলে নিচের specification থেকে সম্পূর্ণ runnable project তৈরি করবে। শুধু code snippet নয়—সব দরকারি file, folder ও Android Studio build instructions দেবে।
+- কিছু অস্পষ্ট হলে আগে project ও available files পরীক্ষা করবে; দরকারি তথ্য নিজে থেকে file/code থেকে বের করার চেষ্টা করবে।
+- API, cloud AI, paid provider, login বা network service যোগ করবে না। কোনো online service-কে app-এর runtime-এ দরকার করা যাবে না।
+- যা সত্যি implement করা হয়নি, সেটি হয়েছে বলে দাবি করবে না। Project-টি procedural local animation prototype; Claude/Cloud AI-র সমমানের AI বা পূর্ণাঙ্গ 3D generator বলে প্রচার করবে না।
+
+অ্যাপ ও বর্তমান runtime
+- App-এর নাম: অপূর্ব / Apurbo; বাংলা mobile-first interface, dark theme, Android phone-এ এক হাতে ব্যবহার উপযোগী responsive layout।
+- মূল app একটি standalone HTML/JavaScript/CSS app; backend হলো Python standard-library HTTP server (`server.py`)। কোনো external AI API নেই।
+- বর্তমান মূল ফাইল: `index.html`, `server.py`, `manifest.webmanifest`, `sw.js`, `start-server.sh`, `stop-server.sh`, `README.md`।
+- Server port 8090; browser-এ `http://localhost:8090` খুললে app আসে। `start-server.sh` server-কে background-এ চালায়; `stop-server.sh` বন্ধ করে। Android-এর battery manager, force-stop, reboot বা AntiGem uninstall server বন্ধ করতে পারে। AntiGem-এর private folder মুছে গেলে project-ও মুছে যেতে পারে—তাই backup/export করার নির্দেশনা দেবে।
+- PWA-র “Add to Home screen” shortcut ব্যবহার করা যায়; কিন্তু server বন্ধ থাকলে shortcut নিজে server চালু করতে পারে না।
+
+Script, scene ও speaker
+- বাংলা/ইংরেজি script paste করে “দৃশ্য সাজান” করলে blank line, Scene/দৃশ্য heading এবং dialogue prefix থেকে editable scene তৈরি হবে।
+- প্রতিটি scene-এর text, duration, caption, character selection ও background পরিবর্তন করা যাবে; scene reorder/delete/add থাকবে। Script বদলালে group-এর context update হবে।
+- Dialogue prefix এবং uploaded SRT-র speaker prefix—যেমন `রাজু:` বা `বাবু:`—থেকে speaker শনাক্ত করবে। যে চরিত্র বর্তমানে কথা বলছে, শুধু তার নিচে সেই script-এর নাম দেখাবে; আগের project/default saved নাম ব্যবহার করবে না। Caption-এ speaker prefix থাকবে।
+- Script/context-এ উল্লেখিত চরিত্র অনুযায়ী built-in 12টি ছেলে/মেয়ে character preset থেকে scene actor নির্বাচন করবে। একাধিক speaker থাকলে সংশ্লিষ্ট character-দের এক scene-এ দেখাবে এবং speaker অনুযায়ী কথা বলাবে। কোনো নাম মেলানো না গেলে script label-টিই দেখাবে; ভুল পুরোনো নাম বসাবে না।
+- SRT import/export, project JSON download, title/caption overlay থাকবে। Caption এবং title ভিডিওর উপরে থাকবে। SRT timing দিয়ে approximate mouth flap হবে।
+
+Character ও animation
+- 12টি stylized 2.5D boy/girl character preset, রঙ/চুল/চেহারায় পার্থক্য, skin/hair/clothes, চোখ-মুখ, হাত-পা ও আঙুলের সরল আঁকা থাকবে। Canvas render ফোনে lightweight রাখতে হবে।
+- Script action ও emotion keyword দেখে motion, pose, মুখের অভিব্যক্তি এবং speech mouth flap চালাবে। অন্তত walk, run, jump, sit, stand, fall, get-up, eat, drink, laugh, cry, talk, fight, punch, kick, dodge, clap, wave, point, pick-up, hold, throw, catch, push, pull—এই 25 action family থাকবে। প্রতিটির চারটি deterministic procedural style/variation মিলে 100টি preset হবে। এগুলো procedural variation; 100টি আলাদা mocap clip নয়।
+- হাসলে হাসির মুখ/body bounce, কাঁদলে চোখের জল/দুঃখী pose, খেলে হাত-মুখে খাবার নেওয়া, হাঁটা/দৌড়ে পা মাটিতে contact ও পালাক্রমে foot movement, ধরা/ছোড়ায় হাতের reach এবং prop interaction দেখাবে। fight-এ এক character আক্রমণ করলে অপর character react/dodge করবে। Script অনুযায়ী actor ও target আলাদা করার চেষ্টা করবে।
+- চরিত্রের মাপ script-এ actor সংখ্যার সঙ্গে মানাবে; cast list-এর সর্বোচ্চ 12 জন render হবে। বেশি actor থাকলে mobile canvas-এ readable রাখার জন্য scale/position সামঞ্জস্য করবে।
+- Camera movement setting থাকবে না; camera framing/zoom/pan script-এর keyword/action থেকে automatic হবে। Background সাধারণত স্থির থাকবে। প্রকৃতিতে উল্লেখ থাকলে পাতা/ফুল/ফল হালকা procedural movement পাবে।
+
+Background ও object
+- Room/bedroom/kitchen/door/window, forest, city, beach/river, night, sunset, snow ইত্যাদি keyword থেকে local procedural background আঁকবে। Door/window/room script-এ থাকলে উপযুক্ত room composition ও দরজা/জানালার অবস্থান দেখাবে।
+- গাছ, পাতা, ফুল, ফল, পাথর, মেঘ, আগুন, নৌকা, বল, বই, কাপ, খাবারসহ common object-এর local procedural drawing থাকবে; object action অনুযায়ী হাতে ধরা/খাওয়া/ছোড়া/ধরা দেখাবে। User-uploaded background, transparent PNG layers, নিজের voice ও music input নেওয়া যাবে।
+- অজানা পৃথিবীর সব বস্তু বা arbitrary prompt নিখুঁতভাবে বোঝার ভান করবে না। Keyword/local template-এর সীমাবদ্ধতা UI/README-তে সৎভাবে বলবে। 50,000 downloadable assets যোগ করার বদলে procedural variation তৈরি করবে; অকারণে বড় library বা phone load বাড়াবে না।
+
+Audio, preview ও export
+- Voice কেবল user-upload করা audio file থেকে আসবে; auto voice generation/TTS থাকবে না। Audio file-এর metadata duration পড়ে scene timing script text-এর অনুপাতে ভাগ করবে এবং শেষ scene-এর শেষে total scene duration uploaded voice-এর সঙ্গে ঠিক মেলাবে। Render-এর সময় audio track ও animation একই সময়ে শুরু হবে, voice speed স্বাভাবিক থাকবে, এবং audio decode/play ব্যর্থ হলে render বাতিল করে স্পষ্ট error দেখাবে। Exact dialogue timing-এর জন্য uploaded SRT cue ব্যবহার করবে। User music ও local mood score voice-এর সঙ্গে mix হবে।
+- Preview smooth ও ফোন-সহনীয় হবে। Export target 540×960, 60fps যেখানে browser/device support করে; render-এর সময় progress/status এবং stop থাকবে। Device/browser capability অনুযায়ী resolution/fps fallback নিতে পারে।
+- Export format অগ্রাধিকার MP4 (H.264/AAC) যদি browser support করে। Browser WebM দিলে backend-এর `/convert` route ও installed FFmpeg দিয়ে MP4 transcode করার চেষ্টা করবে; ব্যর্থ হলে WebM backup দেবে। MP4 conversion হয়েছে বলে মিথ্যা দেখাবে না।
+- `/save` route render file-কে `/sdcard/Download`-এ লেখার চেষ্টা করবে; permission/path কাজ না করলে project-এর `saved/` folder-এ রেখে download link দেখাবে। Browser download fallback-ও থাকবে। SRT/project JSON-ও download করা যাবে। বড় file memory-তে একাধিকবার copy না করে যতটা সম্ভব stream/chunk করে সামলাবে।
+- Python server-এ static app serve, `/save-project`, `/save`, `/convert`, `/saved/<filename>` থাকবে; prompt JSON-কে Downloads-এ atomic write করে browser fallback link দেখাবে; path traversal ঠেকাবে, upload size limit, partial file cleanup ও FFmpeg failure handling থাকবে। Voice generation endpoint বা external AI service থাকবে না.
+
+Android Studio / APK (যদি আমি APK চাই)
+- শুধু HTML-কে `file://`-এ খুলে দিলেই `/save` ও `/convert` endpoint থাকবে না—এটি আগে বিবেচনা করবে। APK চাইলে সম্পূর্ণ Android Studio project তৈরি করবে: WebView-তে bundled app assets, file picker support, Android MediaStore-এর মাধ্যমে Downloads-এ native save bridge এবং user-friendly back handling থাকবে। Local server ছাড়া কোন feature কাজ করবে না তা স্পষ্ট করে জানাবে।
+- MP4 conversion-এর জন্য bundled/native FFmpeg ব্যবহার না করলে MP4 output নিশ্চিত বলে দাবি করবে না; সে ক্ষেত্রে browser-supported format/WebM fallback জানাবে। কোনো external hosted server যোগ করবে না।
+- Android Studio-র Gradle/AGP version পরস্পরের সঙ্গে compatible রাখবে, source ও build instructions দেবে। APK build করা না গেলে পরিষ্কারভাবে জানাবে; তৈরি APK আছে বলে দাবি করবে না।
+
+Quality ও handoff
+- Mobile CSS-এ horizontal overflow বন্ধ, readable Bengali text, touch-friendly controls এবং low-memory device বিবেচনা করবে। Canvas-এ static background বারবার redraw না করে cache করা যায়। Heavy asset download বা auto network request থাকবে না।
+- প্রতিটি পরিবর্তনের পর প্রাসঙ্গিক syntax/build যাচাই করবে; বড় test suite বা অপ্রয়োজনীয় dependency যোগ করবে না।
+- কাজ শেষে তৈরি/পরিবর্তিত file-এর নাম, কী কাজ করে, কীভাবে চালাব/Android Studio-তে খুলব, কী যাচাই করা হয়েছে এবং বাস্তব সীমাবদ্ধতাগুলো সংক্ষেপে বাংলায় জানাবে। Downloadable project হলে ZIP-ও তৈরি করবে।
+
+এই specification অনুসারে আগে বিদ্যমান project পরীক্ষা করো, তারপর missing অংশগুলো বাস্তবায়ন করে আমাকে runnable result দাও।

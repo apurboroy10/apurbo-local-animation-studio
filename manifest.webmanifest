@@ -1,0 +1,9 @@
+{
+  "name": "অপূর্ব Animation Studio",
+  "short_name": "অপূর্ব",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101018",
+  "theme_color": "#11111b",
+  "description": "স্ক্রিপ্ট থেকে অফলাইন 2.5D অ্যানিমেশন তৈরি"
+}
